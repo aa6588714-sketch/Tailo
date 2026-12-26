@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نَـسِـيج | NASEEJ 3D — متجر الملابس التفاعلي (الدينار العراقي)</title>
+  <title>نَـسِـيج | NASEEJ 3D — متجر الملابس التفاعلي المتكامل</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -120,10 +120,10 @@
     }
     .nav-links a:hover, .nav-links button:hover { background: var(--surface); color: var(--ink); }
     .nav-actions { display: flex; align-items: center; gap: 0.45rem; }
-    .iqd-pill {
-      height: 40px; padding: 0 0.8rem; border-radius: var(--pill);
+    .curr-select {
+      height: 40px; padding: 0 0.65rem; border-radius: var(--pill);
       background: var(--surface); border: 1px solid var(--border);
-      display: inline-flex; align-items: center; font-weight: 800; font-size: 0.8rem; color: var(--emerald);
+      font-weight: 800; font-size: 0.82rem; outline: none; cursor: pointer;
     }
     .icon-btn {
       position: relative; height: 40px; min-width: 40px; padding: 0 0.75rem;
@@ -371,10 +371,10 @@
       display: grid; place-items: center; border: 1.5px solid var(--surface);
     }
 
-    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 0.5rem; margin-top: auto; border-top: 1px dashed var(--border); gap: 0.5rem; }
-    .price-now { font-size: 1.15rem; font-weight: 900; display: block; line-height: 1.15; color: var(--ink); }
-    .price-old { font-size: 0.75rem; color: var(--ink-muted); text-decoration: line-through; }
-    .add-btn { padding: 0.62rem 1rem; border-radius: var(--pill); background: var(--ink); color: var(--bg); font-size: 0.82rem; font-weight: 800; white-space: nowrap; transition: all 0.25s var(--spring); }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 0.5rem; margin-top: auto; border-top: 1px dashed var(--border); }
+    .price-now { font-size: 1.2rem; font-weight: 900; display: block; line-height: 1.1; }
+    .price-old { font-size: 0.76rem; color: var(--ink-muted); text-decoration: line-through; }
+    .add-btn { padding: 0.62rem 1rem; border-radius: var(--pill); background: var(--ink); color: var(--bg); font-size: 0.82rem; font-weight: 800; transition: all 0.25s var(--spring); }
     .add-btn:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
 
     /* FEATURES */
@@ -446,7 +446,7 @@
     .promo-row { display: flex; gap: 0.45rem; margin-bottom: 0.75rem; }
     .promo-row input { flex: 1; height: 40px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); padding: 0 0.8rem; font-weight: 700; outline: none; }
 
-    /* MODALS */
+    /* MODALS (3D STUDIO, CHECKOUT, ADMIN, SIZE GUIDE) */
     .modal {
       position: fixed; inset: 0; z-index: 1300; display: grid; place-items: center; padding: 1rem;
       opacity: 0; visibility: hidden; pointer-events: none; transition: all 0.3s;
@@ -531,7 +531,7 @@
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 760px) {
-      .nav-links, .icon-btn.size-btn .lbl, .iqd-pill { display: none; }
+      .nav-links, .icon-btn.size-btn .lbl { display: none; }
       .form-grid, .pay-options, .footer-grid { grid-template-columns: 1fr; }
       .fit-card { grid-template-columns: 96px 1fr; }
       .search-box input { width: 155px; }
@@ -572,7 +572,12 @@
       </ul>
 
       <div class="nav-actions">
-        <span class="iqd-pill">العملة: د.ع</span>
+        <select class="curr-select" id="currencySelect" aria-label="العملة">
+          <option value="SAR">ر.س</option>
+          <option value="AED">د.إ</option>
+          <option value="EGP">ج.م</option>
+          <option value="USD">$</option>
+        </select>
         <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="الوضع الليلي/النهاري">🌙</button>
         <button class="icon-btn" onclick="openDrawer('wishPanel')" title="المفضلة">
           <span>♡</span><span class="badge-count" id="wishBadge">0</span>
@@ -592,9 +597,9 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="hero-badge"><span class="dot"></span><span>دوران 360° تفاعلي + حاسبة وزن وطول ذكية + الأسعار بالدينار العراقي</span></div>
+          <div class="hero-badge"><span class="dot"></span><span>دوران 360° تفاعلي + حاسبة وزن وطول ذكية + إضافة منتجات مباشرة</span></div>
           <h1 class="hero-title">ملابس عصرية<br/>تُلفّ معك من <span class="gradient-word">كل الاتجاهات</span></h1>
-          <p class="hero-desc">امسك بأي قطعة ولفّها أماماً وخلفاً ومن الجوانب بحرية تامة، وأدخل طولك ووزنك في اللوحة الجانبية لاكتشاف مقاسك المثالي من <strong>XS</strong> حتى <strong>XXL</strong>. التوصيل متوفر لجميع محافظات العراق.</p>
+          <p class="hero-desc">امسك بأي قطعة ولفّها أماماً وخلفاً ومن الجوانب بحرية تامة، وأدخل طولك ووزنك في اللوحة الجانبية لاكتشاف مقاسك المثالي من <strong>XS</strong> حتى <strong>XXL</strong>.</p>
           <div class="hero-ctas">
             <a href="#collection" class="btn btn-primary">تصفّح التشكيلة ←</a>
             <button class="btn btn-emerald" onclick="openDrawer('sizePanel')">📏 احسب مقاسك الآن</button>
@@ -603,7 +608,7 @@
           <div class="hero-stats">
             <div class="stat"><strong>360°</strong><span>معاينة كاملة</span></div>
             <div class="stat"><strong>6 مقاسات</strong><span>XS حتى XXL</span></div>
-            <div class="stat"><strong id="statProductsCount">10 قطع</strong><span>بالدينار العراقي د.ع</span></div>
+            <div class="stat"><strong id="statProductsCount">10 قطع</strong><span>متوفرة الآن</span></div>
           </div>
         </div>
 
@@ -631,18 +636,16 @@
     <!-- MARQUEE -->
     <div class="marquee">
       <div class="marquee-track">
-        <span class="marquee-item"><b>✦</b> جميع الأسعار بالدينار العراقي (د.ع)</span>
         <span class="marquee-item"><b>✦</b> جميع المقاسات من XS إلى XXL</span>
         <span class="marquee-item"><b>✦</b> دوران ثلاثي الأبعاد 360° من كل الزوايا</span>
         <span class="marquee-item"><b>✦</b> كود خصم 15%: NASEEJ15</span>
-        <span class="marquee-item"><b>✦</b> توصيل مجاني للطلبات فوق 75,000 د.ع</span>
-        <span class="marquee-item"><b>✦</b> توصيل لجميع محافظات العراق</span>
-        <span class="marquee-item"><b>✦</b> جميع الأسعار بالدينار العراقي (د.ع)</span>
+        <span class="marquee-item"><b>✦</b> شحن مجاني للطلبات فوق 350 ر.س</span>
+        <span class="marquee-item"><b>✦</b> تبديل العملة وإضافة منتجات جديدة مباشرة</span>
         <span class="marquee-item"><b>✦</b> جميع المقاسات من XS إلى XXL</span>
         <span class="marquee-item"><b>✦</b> دوران ثلاثي الأبعاد 360° من كل الزوايا</span>
         <span class="marquee-item"><b>✦</b> كود خصم 15%: NASEEJ15</span>
-        <span class="marquee-item"><b>✦</b> توصيل مجاني للطلبات فوق 75,000 د.ع</span>
-        <span class="marquee-item"><b>✦</b> توصيل لجميع محافظات العراق</span>
+        <span class="marquee-item"><b>✦</b> شحن مجاني للطلبات فوق 350 ر.س</span>
+        <span class="marquee-item"><b>✦</b> تبديل العملة وإضافة منتجات جديدة مباشرة</span>
       </div>
     </div>
 
@@ -699,13 +702,13 @@
     <section class="section" id="features">
       <div class="container">
         <div class="section-head reveal">
-          <div><div class="eyebrow">✦ تجربة ذكية متكاملة</div><h2 class="section-title">كل ما تحتاجه في متجر واحد</h2></div>
+          <div><div class="eyebrow">✦ تجربه ذكية متكاملة</div><h2 class="section-title">كل ما تحتاجه في متجر واحد</h2></div>
         </div>
         <div class="features-grid">
           <div class="feature-card reveal"><div class="f-ico" style="background:rgba(224,79,51,0.12);color:var(--accent);">🔄</div><h3>دوران 3D من كل الاتجاهات</h3><p>تحكم كامل بالماوس واللمس مع تكبير وتصغير وتبديل ألوان القماش فوراً.</p></div>
           <div class="feature-card reveal"><div class="f-ico" style="background:rgba(14,124,107,0.12);color:var(--emerald);">📏</div><h3>تحديد المقاس بالوزن والطول</h3><p>حساب فوري مع مجسّم يتغيّر أمامك وتمييز تلقائي لمقاسك في كل المنتجات.</p></div>
-          <div class="feature-card reveal"><div class="f-ico" style="background:rgba(200,155,43,0.14);color:var(--gold);">➕</div><h3>إدارة وإضافة ملابس جديدة</h3><p>أضف قطعاً مخصصة بالدينار العراقي وألوانها وتظهر فوراً في المتجر بنموذج 3D.</p></div>
-          <div class="feature-card reveal"><div class="f-ico" style="background:rgba(90,100,120,0.12);color:var(--ink);">🚚</div><h3>توصيل لكل العراق ودفع مرن</h3><p>الدفع عند الاستلام أو زين كاش أو البطاقة، وتوصيل مجاني فوق 75,000 د.ع.</p></div>
+          <div class="feature-card reveal"><div class="f-ico" style="background:rgba(200,155,43,0.14);color:var(--gold);">➕</div><h3>إدارة وإضافة ملابس جديدة</h3><p>أضف قطعاً مخصصة بألوانها وقَصّتها الثلاثية الأبعاد وتظهر فوراً في المتجر.</p></div>
+          <div class="feature-card reveal"><div class="f-ico" style="background:rgba(90,100,120,0.12);color:var(--ink);">💳</div><h3>سلة ودفع وفاتورة فورية</h3><p>دعم كود الخصم NASEEJ15 وتبديل العملة وإصدار تأكيد طلب برقم خاص.</p></div>
         </div>
       </div>
     </section>
@@ -716,13 +719,13 @@
       <div class="footer-grid">
         <div>
           <div class="brand" style="color:#fff;margin-bottom:0.8rem;"><div class="brand-icon">ن</div><div class="brand-text"><span>نَـسِـيج</span><small style="color:var(--gold);">NASEEJ 3D</small></div></div>
-          <p style="font-size:0.88rem;opacity:0.75;">متجر أزياء تفاعلي يجمع بين المعاينة ثلاثية الأبعاد وحساب المقاس الذكي والتوصيل لجميع محافظات العراق بأسعار بالدينار العراقي فقط.</p>
+          <p style="font-size:0.88rem;opacity:0.75;">متجر أزياء تفاعلي يجمع بين المعاينة ثلاثية الأبعاد وحساب المقاس الذكي وإتمام الطلب السلس.</p>
         </div>
         <div><h4>التسوق</h4><ul><li><a href="#collection">جميع المنتجات</a></li><li><button onclick="openDrawer('sizePanel')">حاسبة المقاس</button></li><li><button onclick="openModal('sizeGuideModal')">جدول المقاسات</button></li></ul></div>
         <div><h4>حسابك وإدارتك</h4><ul><li><button onclick="openDrawer('wishPanel')">المفضلة</button></li><li><button onclick="openDrawer('cartPanel')">سلة التسوق</button></li><li><button onclick="openModal('adminModal')">+ إضافة منتج جديد</button></li></ul></div>
-        <div><h4>خصم حصري 15%</h4><p style="font-size:0.85rem;margin-bottom:0.65rem;">استخدم الكود <strong style="color:var(--gold);">NASEEJ15</strong> في السلة.</p><form style="display:flex;gap:0.4rem;" onsubmit="event.preventDefault();toast('🎉 تم الاشتراك! كود الخصم: NASEEJ15','success');this.reset();"><input required type="email" placeholder="بريدك الإلكتروني" style="flex:1;height:40px;border-radius:99px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fff;padding:0 0.9rem;outline:none;"/><button class="btn btn-primary" style="padding:0 1rem;height:40px;font-size:0.82rem;">اشترك</button></form></div>
+        <div><h4>خصم حصري 15%</h4><p style="font-size:0.85rem;margin-bottom:0.65rem;">استخدم الكود <strong style="color:var(--gold);">NASEEJ15</strong> في السلة.</p><form style="display:flex;gap:0.4rem;" onsubmit="event.preventDefault();showToast('🎉 تم الاشتراك! كود الخصم: NASEEJ15','success');this.reset();"><input required type="email" placeholder="بريدك الإلكتروني" style="flex:1;height:40px;border-radius:99px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fff;padding:0 0.9rem;outline:none;"/><button class="btn btn-primary" style="padding:0 1rem;height:40px;font-size:0.82rem;">اشترك</button></form></div>
       </div>
-      <div class="footer-bot"><span>© 2025 متجر نَـسِـيج — جميع الحقوق محفوظة</span><span>الأسعار بالدينار العراقي (د.ع) فقط</span></div>
+      <div class="footer-bot"><span>© 2025 متجر نَـسِـيج — جميع الحقوق محفوظة</span><span>النسخة الكاملة التفاعلية 360°</span></div>
     </div>
   </footer>
 
@@ -784,10 +787,10 @@
     </div>
     <div class="panel-foot">
       <div class="promo-row"><input id="promoInput" placeholder="كود الخصم (NASEEJ15)"/><button class="btn btn-dark" style="padding:0 1rem;height:40px;font-size:0.82rem;border-radius:11px;" onclick="applyPromo()">تطبيق</button></div>
-      <div class="sum-row"><span>المجموع الفرعي</span><strong id="cSub">0 د.ع</strong></div>
-      <div class="sum-row" id="cDiscRow" style="display:none;color:var(--emerald);"><span>خصم 15%</span><strong id="cDisc">0 د.ع</strong></div>
-      <div class="sum-row"><span>التوصيل</span><strong id="cShip">0 د.ع</strong></div>
-      <div class="sum-row total"><span>الإجمالي</span><strong id="cTotal">0 د.ع</strong></div>
+      <div class="sum-row"><span>المجموع الفرعي</span><strong id="cSub">0</strong></div>
+      <div class="sum-row" id="cDiscRow" style="display:none;color:var(--emerald);"><span>خصم 15%</span><strong id="cDisc">0</strong></div>
+      <div class="sum-row"><span>الشحن</span><strong id="cShip">0</strong></div>
+      <div class="sum-row total"><span>الإجمالي</span><strong id="cTotal">0</strong></div>
       <button class="btn btn-primary" style="width:100%;margin-top:0.8rem;" onclick="openCheckout()">متابعة الدفع وإتمام الطلب ←</button>
     </div>
   </aside>
@@ -850,22 +853,22 @@
 
       <form id="checkoutForm" onsubmit="submitOrder(event)">
         <div class="form-grid">
-          <div class="field"><label>الاسم الكامل</label><input required id="coName" placeholder="مثال: علي حسين"/></div>
-          <div class="field"><label>رقم الهاتف</label><input required id="coPhone" placeholder="07XXXXXXXXX"/></div>
-          <div class="field"><label>المحافظة</label><input required id="coCity" placeholder="بغداد / أربيل / البصرة / النجف"/></div>
-          <div class="field"><label>المنطقة / أقرب نقطة دالة</label><input required id="coAddr" placeholder="العنوان بالتفصيل"/></div>
+          <div class="field"><label>الاسم الكامل</label><input required id="coName" placeholder="مثال: أحمد العلي"/></div>
+          <div class="field"><label>رقم الجوال</label><input required id="coPhone" placeholder="05XXXXXXXX"/></div>
+          <div class="field"><label>المدينة</label><input required id="coCity" placeholder="الرياض / دبي / القاهرة"/></div>
+          <div class="field"><label>الحي / الشارع</label><input required id="coAddr" placeholder="العنوان بالتفصيل"/></div>
           <div class="field full">
             <label>طريقة الدفع</label>
             <div class="pay-options" id="payOpts">
-              <button type="button" class="pay-opt active" data-p="الدفع عند الاستلام">💵 عند الاستلام</button>
-              <button type="button" class="pay-opt" data-p="زين كاش">📱 زين كاش</button>
-              <button type="button" class="pay-opt" data-p="ماستر / فيزا">💳 ماستر / فيزا</button>
+              <button type="button" class="pay-opt active" data-p="مدى / بطاقة">💳 مدى / بطاقة</button>
+              <button type="button" class="pay-opt" data-p="Apple Pay"> Apple Pay</button>
+              <button type="button" class="pay-opt" data-p="عند الاستلام">💵 عند الاستلام</button>
             </div>
           </div>
         </div>
         <div style="background:var(--bg);padding:0.9rem 1rem;border-radius:16px;margin:1rem 0;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
           <span style="font-weight:700;">المبلغ المستحق للدفع:</span>
-          <strong style="font-size:1.35rem;color:var(--accent);" id="coTotal">0 د.ع</strong>
+          <strong style="font-size:1.35rem;color:var(--accent);" id="coTotal">0</strong>
         </div>
         <button type="submit" class="btn btn-emerald" style="width:100%;">تأكيد وإرسال الطلب ✓</button>
       </form>
@@ -892,7 +895,7 @@
           <div class="field full"><label>اسم القطعة</label><input required id="adName" placeholder="مثال: هودي كشميري فاخر"/></div>
           <div class="field"><label>التصنيف</label><select id="adCat"><option value="هودي">هودي وكنزات</option><option value="تيشيرت">تيشيرت وقمصان</option><option value="جاكيت">جاكيت وبليزر</option><option value="فستان">فساتين</option><option value="بنطال">بناطيل</option></select></div>
           <div class="field"><label>النموذج ثلاثي الأبعاد</label><select id="adType"><option value="hoodie">هودي</option><option value="tshirt">تيشيرت</option><option value="jacket">جاكيت بومبر</option><option value="dress">فستان ميدي</option><option value="shirt">قميص أوكسفورد</option><option value="pants">بنطال واسع</option><option value="knit">كنزة صوف</option><option value="blazer">بليزر</option></select></div>
-          <div class="field"><label>السعر (بالدينار العراقي د.ع)</label><input required type="number" min="1000" step="500" id="adPrice" value="45000"/></div>
+          <div class="field"><label>السعر الأساسي (بالريال)</label><input required type="number" min="20" id="adPrice" value="275"/></div>
           <div class="field"><label>الفئة</label><select id="adGender"><option value="men">رجالي / يونيسكس</option><option value="women">نسائي</option></select></div>
           <div class="field"><label>اللون الرئيسي</label><input type="color" id="adColor1" value="#1E5F54" style="height:44px;padding:4px;"/></div>
           <div class="field"><label>لون إضافي</label><input type="color" id="adColor2" value="#C85338" style="height:44px;padding:4px;"/></div>
@@ -921,14 +924,15 @@
   <div class="toasts" id="toasts"></div>
 
   <script>
-    /* IRAQI DINAR ONLY FORMATTING & CONSTANTS */
-    const FREE_SHIP_THRESHOLD = 75000;
-    const SHIPPING_FEE = 5000;
+    /* UTILITIES */
+    const CURR = { SAR: { sym: 'ر.س', rate: 1 }, AED: { sym: 'د.إ', rate: 0.98 }, EGP: { sym: 'ج.م', rate: 13.2 }, USD: { sym: '$', rate: 0.27 } };
     const ALL_SIZES = ['XS','S','M','L','XL','XXL'];
     let uidCounter = 1;
 
-    function fmtPrice(iqd) {
-      return `${Math.round(Number(iqd) || 0).toLocaleString('en-US')} د.ع`;
+    function fmtPrice(sar) {
+      const c = CURR[state.currency];
+      const val = Math.round(sar * c.rate);
+      return state.currency === 'USD' ? `$${val}` : `${val} ${c.sym}`;
     }
 
     function shade(hex, pct) {
@@ -975,7 +979,7 @@
         },
         dress: {
           body: 'M98,28 L108,28 L112,68 C124,78 136,78 148,68 L152,28 L162,28 L174,80 L160,122 C188,162 214,218 224,264 L36,264 C46,218 72,162 100,122 L86,80 Z',
-          art: (d) => ({
+          art: (d,l) => ({
             f: `<path d="M98,118Q130,128 162,118L160,130Q130,139 100,130Z" fill="#C89B2B"/><rect x="122" y="119" width="16" height="13" rx="3" fill="#FFF3CF"/><path d="M108,132L78,262 M138,134L148,263 M100,130L52,262 M160,130L208,262" stroke="${d}" stroke-width="3" opacity=".28"/>`,
             b: `<path d="M130,74V260" stroke="${d}" stroke-width="2" stroke-dasharray="3 2" opacity=".5"/><path d="M98,118Q130,128 162,118L160,130Q130,139 100,130Z" fill="#C89B2B"/><path d="M130,126L104,112L108,138Z M130,126L156,112L152,138Z" fill="#E3BA54"/><path d="M126,130L114,174 M134,130L146,174" stroke="#C89B2B" stroke-width="7" stroke-linecap="round"/>`
           })
@@ -1120,40 +1124,40 @@
       destroy() { cancelAnimationFrame(this.raf); }
     }
 
-    /* CATALOG — ALL PRICES IN IRAQI DINAR (IQD) */
+    /* INITIAL CATALOG */
     const DEFAULT_PRODUCTS = [
-      { id:'p1', name:'هودي أوفرسايز نَـسِـيج', cat:'هودي', type:'hoodie', gender:'men', price:45000, old:58000, rating:4.9, rev:412, badge:'الأكثر مبيعاً', bt:'sale', dark:true, desc:'قطن مصري ثقيل 420 GSM ببطانة ناعمة وطباعة خلفية فاخرة.', colors:[{n:'فحمي',h:'#23262F'},{n:'مرجاني',h:'#D95338'},{n:'زمردي',h:'#146B5C'},{n:'رملي',h:'#C9B79C'}] },
-      { id:'p2', name:'تيشيرت بوكسي إيديشن 01', cat:'تيشيرت', type:'tshirt', gender:'men', price:22000, old:29000, rating:4.8, rev:289, badge:'جديد', bt:'new', dark:false, desc:'قطن طبيعي 100% بأكتاف منسدلة وطباعة ظهر عصرية.', colors:[{n:'عاجي',h:'#EFECE6'},{n:'أزرق ليلي',h:'#1F3A5F'},{n:'زيتوني',h:'#4B5B3F'},{n:'برغندي',h:'#7A263A'}] },
-      { id:'p3', name:'جاكيت بومبر ستوديو', cat:'جاكيت', type:'jacket', gender:'men', price:68000, old:82000, rating:4.9, rev:196, badge:'فاخر', bt:'lux', dark:true, desc:'جاكيت مقاوم للرياح بسحاب معدني وتفاصيل ذهبية راقية.', colors:[{n:'أخضر غابات',h:'#1B4B43'},{n:'أوبسيديان',h:'#1D202A'},{n:'عنابي',h:'#6B1F2E'},{n:'كراميل',h:'#9E6B43'}] },
-      { id:'p4', name:'فستان ميدي حريري بليسيه', cat:'فستان', type:'dress', gender:'women', price:62000, old:75000, rating:5.0, rev:334, badge:'حصري', bt:'lux', dark:false, desc:'تصميم انسيابي بحزام خصر ذهبي وفيونكة خلفية جذابة.', colors:[{n:'مرجاني داكن',h:'#B83A3A'},{n:'زمردي',h:'#0F6B5D'},{n:'كحلي',h:'#1F2C4C'},{n:'شامبين',h:'#CBB193'}] },
-      { id:'p5', name:'قميص أوكسفورد كلاسيكي', cat:'تيشيرت', type:'shirt', gender:'men', price:34000, old:42000, rating:4.7, rev:158, badge:'خصم 19%', bt:'sale', dark:false, desc:'قميص أوكسفورد متين يجمع بين الأناقة الرسمية والراحة.', colors:[{n:'سماوي',h:'#7FA9C9'},{n:'أبيض لؤلؤي',h:'#F3F1EC'},{n:'نعناعي',h:'#8EB5A7'},{n:'أسود',h:'#262933'}] },
-      { id:'p6', name:'بنطال كارغو وايد ليغ', cat:'بنطال', type:'pants', gender:'men', price:38000, old:47000, rating:4.8, rev:241, badge:'جديد', bt:'new', dark:true, desc:'بنطال واسع مريح بجيوب عملية وحياكة مزدوجة متينة.', colors:[{n:'كاكي',h:'#A59476'},{n:'فحمي',h:'#2B2E36'},{n:'زيتي',h:'#44503B'}] },
-      { id:'p7', name:'كنزة صوف مضلّعة دافئة', cat:'هودي', type:'knit', gender:'women', price:40000, old:50000, rating:4.9, rev:205, badge:'مميز', bt:'sale', dark:false, desc:'نسيج صوفي فائق النعومة بنقشة تضليع كلاسيكية.', colors:[{n:'طيني دافئ',h:'#B86248'},{n:'كريمي',h:'#E5DCCB'},{n:'فيروزي',h:'#235B63'}] },
-      { id:'p8', name:'بليزر مزدوج الأزرار مفصّل', cat:'جاكيت', type:'blazer', gender:'men', price:79000, old:95000, rating:4.9, rev:127, badge:'فاخر', bt:'lux', dark:true, desc:'قصة هندسية حادة وأزرار ذهبية أنيقة مع فتحة ظهر.', colors:[{n:'كحلي ملكي',h:'#1B2845'},{n:'فحمي',h:'#242730'},{n:'زمردي داكن',h:'#134A42'}] },
-      { id:'p9', name:'فستان سهرة زمردي ملكي', cat:'فستان', type:'dress', gender:'women', price:72000, old:88000, rating:4.9, rev:174, badge:'جديد', bt:'new', dark:true, desc:'إطلالة مسائية ساحرة بطيّات أنيقة وخامة فاخرة.', colors:[{n:'زمردي ملكي',h:'#0E5C4E'},{n:'أسود',h:'#1E212B'},{n:'برغندي',h:'#6D1E32'}] },
-      { id:'p10', name:'هودي كابوتشينو قطن ثقيل', cat:'هودي', type:'hoodie', gender:'women', price:42000, old:52000, rating:4.8, rev:218, badge:'خصم 19%', bt:'sale', dark:false, desc:'دفء استثنائي وألوان هادئة تناسب الإطلالات اليومية.', colors:[{n:'كابوتشينو',h:'#9E7B60'},{n:'وردي مطفأ',h:'#B87A7E'},{n:'عاجي',h:'#EAE2D3'}] }
+      { id:'p1', name:'هودي أوفرسايز نَـسِـيج', cat:'هودي', type:'hoodie', gender:'men', price:249, old:320, rating:4.9, rev:412, badge:'الأكثر مبيعاً', bt:'sale', dark:true, desc:'قطن مصري ثقيل 420 GSM ببطانة ناعمة وطباعة خلفية فاخرة.', colors:[{n:'فحمي',h:'#23262F'},{n:'مرجاني',h:'#D95338'},{n:'زمردي',h:'#146B5C'},{n:'رملي',h:'#C9B79C'}] },
+      { id:'p2', name:'تيشيرت بوكسي إيديشن 01', cat:'تيشيرت', type:'tshirt', gender:'men', price:129, old:165, rating:4.8, rev:289, badge:'جديد', bt:'new', dark:false, desc:'قطن طبيعي 100% بأكتاف منسدلة وطباعة ظهر عصرية.', colors:[{n:'عاجي',h:'#EFECE6'},{n:'أزرق ليلي',h:'#1F3A5F'},{n:'زيتوني',h:'#4B5B3F'},{n:'برغندي',h:'#7A263A'}] },
+      { id:'p3', name:'جاكيت بومبر ستوديو', cat:'جاكيت', type:'jacket', gender:'men', price:389, old:460, rating:4.9, rev:196, badge:'فاخر', bt:'lux', dark:true, desc:'جاكيت مقاوم للرياح بسحاب معدني وتفاصيل ذهبية راقية.', colors:[{n:'أخضر غابات',h:'#1B4B43'},{n:'أوبسيديان',h:'#1D202A'},{n:'عنابي',h:'#6B1F2E'},{n:'كراميل',h:'#9E6B43'}] },
+      { id:'p4', name:'فستان ميدي حريري بليسيه', cat:'فستان', type:'dress', gender:'women', price:345, old:420, rating:5.0, rev:334, badge:'حصري', bt:'lux', dark:false, desc:'تصميم انسيابي بحزام خصر ذهبي وفيونكة خلفية جذابة.', colors:[{n:'مرجاني داكن',h:'#B83A3A'},{n:'زمردي',h:'#0F6B5D'},{n:'كحلي',h:'#1F2C4C'},{n:'شامبين',h:'#CBB193'}] },
+      { id:'p5', name:'قميص أوكسفورد كلاسيكي', cat:'تيشيرت', type:'shirt', gender:'men', price:185, old:225, rating:4.7, rev:158, badge:'خصم 18%', bt:'sale', dark:false, desc:'قميص أوكسفورد متين يجمع بين الأناقة الرسمية والراحة.', colors:[{n:'سماوي',h:'#7FA9C9'},{n:'أبيض لؤلؤي',h:'#F3F1EC'},{n:'نعناعي',h:'#8EB5A7'},{n:'أسود',h:'#262933'}] },
+      { id:'p6', name:'بنطال كارغو وايد ليغ', cat:'بنطال', type:'pants', gender:'men', price:215, old:260, rating:4.8, rev:241, badge:'جديد', bt:'new', dark:true, desc:'بنطال واسع مريح بجيوب عملية وحياكة مزدوجة متينة.', colors:[{n:'كاكي',h:'#A59476'},{n:'فحمي',h:'#2B2E36'},{n:'زيتي',h:'#44503B'}] },
+      { id:'p7', name:'كنزة صوف مضلّعة دافئة', cat:'هودي', type:'knit', gender:'women', price:229, old:280, rating:4.9, rev:205, badge:'مميز', bt:'sale', dark:false, desc:'نسيج صوفي فائق النعومة بنقشة تضليع كلاسيكية.', colors:[{n:'طيني دافئ',h:'#B86248'},{n:'كريمي',h:'#E5DCCB'},{n:'فيروزي',h:'#235B63'}] },
+      { id:'p8', name:'بليزر مزدوج الأزرار مفصّل', cat:'جاكيت', type:'blazer', gender:'men', price:449, old:540, rating:4.9, rev:127, badge:'فاخر', bt:'lux', dark:true, desc:'قصة هندسية حادة وأزرار ذهبية أنيقة مع فتحة ظهر.', colors:[{n:'كحلي ملكي',h:'#1B2845'},{n:'فحمي',h:'#242730'},{n:'زمردي داكن',h:'#134A42'}] },
+      { id:'p9', name:'فستان سهرة زمردي ملكي', cat:'فستان', type:'dress', gender:'women', price:399, old:490, rating:4.9, rev:174, badge:'جديد', bt:'new', dark:true, desc:'إطلالة مسائية ساحرة بطيّات أنيقة وخامة فاخرة.', colors:[{n:'زمردي ملكي',h:'#0E5C4E'},{n:'أسود',h:'#1E212B'},{n:'برغندي',h:'#6D1E32'}] },
+      { id:'p10', name:'هودي كابوتشينو قطن ثقيل', cat:'هودي', type:'hoodie', gender:'women', price:235, old:290, rating:4.8, rev:218, badge:'خصم 19%', bt:'sale', dark:false, desc:'دفء استثنائي وألوان هادئة تناسب الإطلالات اليومية.', colors:[{n:'كابوتشينو',h:'#9E7B60'},{n:'وردي مطفأ',h:'#B87A7E'},{n:'عاجي',h:'#EAE2D3'}] }
     ];
 
-    /* STATE (Dedicated IQD storage keys) */
-    const customProds = JSON.parse(localStorage.getItem('naseej_iqd_custom') || '[]');
+    /* STATE */
+    const customProds = JSON.parse(localStorage.getItem('naseej_custom') || '[]');
     let PRODUCTS = [...customProds, ...DEFAULT_PRODUCTS];
 
     const state = {
       height: 174, weight: 72, gender: 'men', fitPref: 'regular', recSize: 'M',
-      cat: 'all', search: '', sort: 'featured', promo: false,
-      payMethod: 'الدفع عند الاستلام', darkTheme: false,
-      cart: JSON.parse(localStorage.getItem('naseej_iqd_cart') || '[]'),
-      wish: JSON.parse(localStorage.getItem('naseej_iqd_wish') || '[]'),
+      cat: 'all', search: '', sort: 'featured', promo: false, currency: 'SAR',
+      payMethod: 'مدى / بطاقة', darkTheme: false,
+      cart: JSON.parse(localStorage.getItem('naseej_cart') || '[]'),
+      wish: JSON.parse(localStorage.getItem('naseej_wish') || '[]'),
       selCol: {}, selSz: {}
     };
-    const sp = JSON.parse(localStorage.getItem('naseej_iqd_prof') || 'null');
+    const sp = JSON.parse(localStorage.getItem('naseej_prof') || 'null');
     if (sp) Object.assign(state, sp);
     PRODUCTS.forEach(p => { state.selCol[p.id] = 0; state.selSz[p.id] = state.recSize; });
 
     const save = () => {
-      localStorage.setItem('naseej_iqd_cart', JSON.stringify(state.cart));
-      localStorage.setItem('naseej_iqd_wish', JSON.stringify(state.wish));
-      localStorage.setItem('naseej_iqd_prof', JSON.stringify({ height: state.height, weight: state.weight, gender: state.gender, fitPref: state.fitPref }));
+      localStorage.setItem('naseej_cart', JSON.stringify(state.cart));
+      localStorage.setItem('naseej_wish', JSON.stringify(state.wish));
+      localStorage.setItem('naseej_prof', JSON.stringify({ height: state.height, weight: state.weight, gender: state.gender, fitPref: state.fitPref }));
     };
 
     /* SMART FIT ENGINE */
@@ -1297,14 +1301,12 @@
       if (f && p) f.inst.setColor(p.colors[i].h);
       btn.parentElement.querySelectorAll('.card-swatch').forEach(b=>b.classList.remove('active'));
       btn.classList.add('active');
-      const card = btn.closest('.product-card');
-      const addB = card.querySelector('.add-btn');
-      addB.setAttribute('onclick', `addCart('${pid}','${state.selSz[pid]||state.recSize}',${i})`);
     }
     function setCardSz(pid, s, btn) {
       state.selSz[pid] = s;
       btn.parentElement.querySelectorAll('.size-chip').forEach(b=>b.classList.remove('selected'));
       btn.classList.add('selected');
+      // Sync button onclick inside same card footer
       const card = btn.closest('.product-card');
       const addB = card.querySelector('.add-btn');
       addB.setAttribute('onclick', `addCart('${pid}','${s}',${state.selCol[pid]||0})`);
@@ -1369,9 +1371,9 @@
     }
     function getTotals() {
       const sub = state.cart.reduce((s,i)=>{ const p = PRODUCTS.find(x=>x.id===i.pid); return s + (p ? p.price*i.qty : 0); }, 0);
-      const disc = state.promo ? Math.round((sub * 0.15) / 250) * 250 : 0;
+      const disc = state.promo ? Math.round(sub * 0.15) : 0;
       const after = sub - disc;
-      const ship = sub === 0 ? 0 : (after >= FREE_SHIP_THRESHOLD ? 0 : SHIPPING_FEE);
+      const ship = sub === 0 ? 0 : (after >= 350 ? 0 : 25);
       return { sub, disc, after, ship, total: after + ship };
     }
     function updateCartUI(bump = false) {
@@ -1395,10 +1397,8 @@
       document.getElementById('cDisc').textContent = `-${fmtPrice(t.disc)}`;
       document.getElementById('cShip').textContent = t.ship === 0 ? 'مجاني ✓' : fmtPrice(t.ship);
       document.getElementById('cTotal').textContent = fmtPrice(t.total);
-      document.getElementById('shipFill').style.width = `${Math.min(100,(t.after/FREE_SHIP_THRESHOLD)*100)}%`;
-      document.getElementById('shipText').textContent = t.after >= FREE_SHIP_THRESHOLD
-        ? '🎉 مبروك! حصلت على توصيل مجاني بالكامل'
-        : `أضف بقيمة ${fmtPrice(Math.max(0, FREE_SHIP_THRESHOLD - t.after))} للحصول على توصيل مجاني`;
+      document.getElementById('shipFill').style.width = `${Math.min(100,(t.after/350)*100)}%`;
+      document.getElementById('shipText').textContent = t.after >= 350 ? '🎉 مبروك! شحن مجاني بالكامل' : `أضف بقيمة ${fmtPrice(Math.max(0,350-t.after))} للشحن المجاني`;
     }
 
     function toggleWish(pid) {
@@ -1431,38 +1431,37 @@
       e.preventDefault();
       const name = document.getElementById('coName').value;
       const city = document.getElementById('coCity').value;
-      const totalTxt = fmtPrice(getTotals().total);
       const code = 'NSJ-' + Math.floor(100000 + Math.random()*900000);
       document.getElementById('checkoutForm').style.display = 'none';
       document.getElementById('receiptView').style.display = 'flex';
-      document.getElementById('receiptDetails').textContent = `شكراً لك يا ${name}! المبلغ الإجمالي: ${totalTxt} — سيتم التوصيل إلى محافظة ${city} (${state.payMethod}) خلال 1–3 أيام عمل.`;
+      document.getElementById('receiptDetails').textContent = `شكراً لك يا ${name}! سيتم شحن طلبك إلى ${city} (${state.payMethod}) خلال 2–4 أيام عمل.`;
       document.getElementById('receiptCode').textContent = `رقم الطلب: ${code}`;
       state.cart = []; state.promo = false; save(); updateCartUI();
       toast('🎉 تم تأكيد طلبك بنجاح!', 'success');
     }
 
-    /* ADMIN: ADD CUSTOM GARMENT (IQD) */
+    /* ADMIN: ADD CUSTOM GARMENT */
     function addCustomProduct(e) {
       e.preventDefault();
       const name = document.getElementById('adName').value.trim();
       const cat = document.getElementById('adCat').value;
       const type = document.getElementById('adType').value;
-      const price = Math.max(1000, Math.round((Number(document.getElementById('adPrice').value) || 45000) / 250) * 250);
+      const price = Math.max(20, Number(document.getElementById('adPrice').value) || 250);
       const gender = document.getElementById('adGender').value;
       const c1 = document.getElementById('adColor1').value;
       const c2 = document.getElementById('adColor2').value;
       const desc = document.getElementById('adDesc').value.trim();
       const np = {
-        id: 'c_' + Date.now(), name, cat, type, gender, price, old: Math.round((price * 1.2) / 1000) * 1000,
+        id: 'c_' + Date.now(), name, cat, type, gender, price, old: Math.round(price * 1.2),
         rating: 5.0, rev: 1, badge: 'مُضاف حديثاً', bt: 'new', dark: false, desc,
         colors: [{ n:'لون أساسي', h:c1 }, { n:'لون بديل', h:c2 }]
       };
       customProds.unshift(np);
-      localStorage.setItem('naseej_iqd_custom', JSON.stringify(customProds));
+      localStorage.setItem('naseej_custom', JSON.stringify(customProds));
       PRODUCTS.unshift(np);
       state.selCol[np.id] = 0; state.selSz[np.id] = state.recSize;
       renderProducts(); updateFitUI(); closeAll(); e.target.reset();
-      toast(`✨ تمت إضافة «${name}» بسعر ${fmtPrice(price)} للمتجر!`, 'success');
+      toast(`✨ تمت إضافة «${name}» بنموذج 3D للمتجر!`, 'success');
       document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -1500,6 +1499,7 @@
       hR.oninput = e => setH(e.target.value); hN.onchange = e => setH(e.target.value);
       wR.oninput = e => setW(e.target.value); wN.onchange = e => setW(e.target.value);
 
+      document.getElementById('currencySelect').onchange = e => { state.currency = e.target.value; renderProducts(); updateCartUI(); updateWishUI(); updateFitUI(); toast(`تم تغيير العملة إلى ${CURR[state.currency].sym}`); };
       document.getElementById('studioZoom').oninput = e => st3D && st3D.setScale(parseFloat(e.target.value));
       document.querySelectorAll('#payOpts .pay-opt').forEach(b => b.onclick = () => { state.payMethod = b.dataset.p; document.querySelectorAll('#payOpts .pay-opt').forEach(x=>x.classList.remove('active')); b.classList.add('active'); });
       document.querySelectorAll('#filterPills .filter-pill').forEach(b => b.onclick = () => { document.querySelectorAll('#filterPills .filter-pill').forEach(x=>x.classList.remove('active')); b.classList.add('active'); state.cat = b.dataset.cat; renderProducts(); });
@@ -1516,3 +1516,7 @@
   </script>
 </body>
 </html>
+```
+
+تم إكمال الكود بالكامل حتى الوسم الختامي `</html>` وبجميع المزايا (العرض ثلاثي الأبعاد من كل الاتجاهات، اللوحة الجانبية للوزن والطول، كل المقاسات `XS–XXL`، السلة والدفع والفاتورة، المفضلة، تبديل العملة، جدول المقاسات، الوضع الليلي، وإضافة ملابس جديدة مباشرة).
+11:18 AM
